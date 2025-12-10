@@ -7,6 +7,17 @@ if exists('g:loaded_aichat')
 endif
 let g:loaded_aichat = 1
 
+" Set filetype for .aichat.md files
+" Use composite filetype to inherit markdown syntax while adding aichat features
+augroup aichat_filetype
+  autocmd!
+  " Set composite filetype: aichat.markdown
+  " This allows both markdown and aichat ftplugins to load
+  autocmd BufRead,BufNewFile *.aichat.md setfiletype aichat.markdown
+  " Also trigger on FileType markdown to catch late detection
+  autocmd FileType markdown if expand('%:t') =~# '\.aichat\.md$' | setlocal filetype=aichat.markdown | endif
+augroup END
+
 " Default configuration
 let g:aichat_model = get(g:, 'aichat_model', '')
 let g:aichat_system_prompt = get(g:, 'aichat_system_prompt', '')

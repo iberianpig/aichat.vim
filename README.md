@@ -12,6 +12,7 @@ A Vim plugin that provides seamless integration with [sigoden/aichat](https://gi
 - **Agent Support:** Use AI agents for specialized tasks
 - **Code Block Handling:** Smart formatting and diffing capabilities for code blocks
 - **Command Expansion:** Use `%!{ command }` to expand content before sending to AI
+- **Smart Folding:** Automatically fold `<think>...</think>` blocks for cleaner conversation views
 
 ## Requirements
 
@@ -181,6 +182,22 @@ Analyze this git diff:
 %!git diff HEAD~1
 
 " Then select all and run :AIChat
+```
+
+### Code Folding
+
+The plugin automatically enables folding for `<think>...</think>` blocks in `.aichat.md` files. These blocks contain AI reasoning that may be verbose.
+
+Fold commands:
+- `za` - Toggle fold at cursor
+- `zc` - Close fold at cursor
+- `zo` - Open fold at cursor
+- `zR` - Open all folds
+- `zM` - Close all folds
+
+Folds are displayed as:
+```
+--- <think> block (N lines) --- [press za to toggle]
 ```
 
 ### Utility Commands

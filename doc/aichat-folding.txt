@@ -1,0 +1,49 @@
+*aichat-folding.txt*  Folding support for AIChat conversation files
+
+FOLDING SUPPORT                                          *aichat-folding*
+
+AIChat.vim automatically enables folding for `<think>...</think>` blocks in
+`.aichat.md` files. These blocks typically contain AI reasoning that may be
+verbose and can be folded for better readability.
+
+==============================================================================
+FOLD COMMANDS                                            *aichat-fold-commands*
+
+Standard Vim fold commands work with AIChat files:
+
+    za          Toggle fold at cursor position
+    zc          Close fold at cursor
+    zo          Open fold at cursor
+    zR          Open all folds in the file
+    zM          Close all folds in the file
+    zj          Move to next fold
+    zk          Move to previous fold
+
+==============================================================================
+FOLD DISPLAY                                             *aichat-fold-display*
+
+When a `<think>` block is folded, it displays as:
+>
+    --- <think> block (N lines) --- [press za to toggle]
+<
+
+Where N is the number of lines in the folded block.
+
+==============================================================================
+CONFIGURATION                                            *aichat-fold-config*
+
+Folding is automatically enabled for files with the `.aichat.md` extension.
+The filetype is set to `aichat.markdown` which provides both markdown syntax
+highlighting and AIChat-specific folding features.
+
+To disable folding for a specific buffer:
+>
+    :setlocal foldmethod=manual
+<
+
+To change the fold level start:
+>
+    :setlocal foldlevelstart=0
+<
+
+ vim:tw=78:ts=8:ft=help:norl:
