@@ -1,0 +1,51 @@
+name: Test
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+        vim: [vim, nvim]
+
+    runs-on: ${{ matrix.os }}
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup Vim
+        uses: rhysd/action-setup-vim@v1
+        with:
+          version: ${{ matrix.vim }}
+
+      - name: Install themis (Unix)
+        if: runner.os != 'Windows'
+        run: |
+          git clone --depth 1 https://github.com/thinca/vim-themis /tmp/vim-themis
+
+      - name: Install themis (Windows)
+        if: runner.os == 'Windows'
+        run: |
+          git clone --depth 1 https://github.com/thinca/vim-themis C:\vim-themis
+
+      - name: Enable filetype plugin
+        run: |
+          mkdir -p ~/.vim
+          echo "filetype plugin on" > ~/.vim/vimrc
+
+      - name: Run tests (Unix)
+        if: runner.os != 'Windows'
+        run: |
+          /tmp/vim-themis/bin/themis --reporter spec tests/
+
+      - name: Run tests (Windows)
+        if: runner.os == 'Windows'
+        run: |
+          C:\vim-themis\bin\themis.bat --reporter spec tests/

@@ -320,6 +320,7 @@ Current test suites:
 
 - **Basic Tests** (`tests/basic_test.vim`): Plugin loading, configuration, commands, and role management
 - **Session Tests** (`tests/session_test.vim`): Session management, file operations, and model settings
+- **Folding Tests** (`tests/folding_test.vim`): Fold functionality for `<think>` blocks in `.aichat.md` files
 
 ### Writing Tests
 
@@ -335,6 +336,15 @@ endfunction
 ```
 
 For more details on testing, see the [Themis documentation](https://github.com/thinca/vim-themis).
+
+### Continuous Integration
+
+Tests are automatically run on GitHub Actions for every push and pull request. The CI pipeline tests across:
+
+- **Operating Systems**: Ubuntu, macOS, Windows
+- **Editors**: Vim and Neovim
+
+See `.github/workflows/test.yml` for the complete CI configuration.
 
 ## License
 
